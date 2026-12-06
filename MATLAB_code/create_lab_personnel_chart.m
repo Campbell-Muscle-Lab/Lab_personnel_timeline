@@ -1,7 +1,5 @@
 function create_lab_personnel_chart
 
-where_is_matlab_utilities
-addpath(genpath('../../MATLAB_Utilities'))
 data_file_string = '../data/lab_personnel_timeline.xlsx';
 output_file_string = '../output/lab_timeline.png';
 
@@ -137,8 +135,7 @@ n = sum(im(:,:,1)<1, 1);
 b = bar(n, 1);
 b.FaceColor = 0.5*[1 1 1];
 
-current_roster = current_roster + (5-mod(current_roster,5));
-y_ticks = [0 current_roster];
+y_ticks = [0 multiple_greater_than(max(n), 5)];
 
 improve_axes( ...
     'x_axis_offset', 0, ...
